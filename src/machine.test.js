@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {Experiment} from './machine.js';
+test('interruption, completion, release, restart',()=>{const m=new Experiment();m.enter();m.press();m.press();m.tick(3);m.release();m.tick(2);assert.equal(m.progress,3/8);assert.equal(m.presses,1);m.press();m.tick(5);assert.equal(m.state,'COMPLETE');m.press();assert.equal(m.presses,2);m.release();m.tick(4);assert.equal(m.state,'RESULT');assert.equal(m.held,8);m.reset();assert.equal(m.elapsed,0);assert.equal(m.progress,0);assert.equal(m.state,'INTRO')});
